@@ -311,17 +311,165 @@ input[type="text"]:focus {
     display: none !important;
 }
 
-/* Responsive */
-@media (max-width: 500px) {
+/* Responsive Design for Mobile */
+@media (max-width: 768px) {
+    body {
+        padding: 0;
+        background-attachment: scroll;
+    }
+
     .app-container {
         height: 100vh;
         border-radius: 0;
         max-width: none;
+        box-shadow: none;
+    }
+
+    .card-header {
+        padding: 15px 20px;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+    }
+
+    .nav-tabs {
+        margin: 15px 20px 10px;
+        padding: 3px;
+    }
+
+    .nav-tab {
+        padding: 8px;
+        font-size: 0.85rem;
+    }
+
+    .screen {
+        padding: 10px 20px 30px;
     }
 
     .circle-upload {
         width: 120px;
         height: 120px;
+        margin: 20px auto;
+    }
+
+    .circle-upload svg {
+        width: 35px;
+        height: 35px;
+    }
+
+    .main-instruction {
+        font-size: 1rem;
+    }
+
+    .sub-instruction {
+        font-size: 0.85rem;
+        margin-bottom: 20px;
+    }
+
+    .btn-tn {
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+
+    .code-display {
+        font-size: 2rem;
+        letter-spacing: 3px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    input[type="text"] {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+
+    .success-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .dropdown-menu {
+        min-width: 120px;
+        right: -10px;
+    }
+
+    .menu-link {
+        padding: 10px 12px;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-header {
+        padding: 12px 15px;
+    }
+
+    .logo {
+        font-size: 1.1rem;
+    }
+
+    .nav-tabs {
+        margin: 10px 15px 5px;
+    }
+
+    .screen {
+        padding: 5px 15px 25px;
+    }
+
+    .circle-upload {
+        width: 100px;
+        height: 100px;
+        margin: 15px auto;
+    }
+
+    .circle-upload svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .circle-text {
+        font-size: 0.7rem;
+    }
+
+    .main-instruction {
+        font-size: 0.95rem;
+        margin-bottom: 8px;
+    }
+
+    .sub-instruction {
+        font-size: 0.8rem;
+        margin-bottom: 18px;
+    }
+
+    .btn-tn {
+        padding: 11px;
+        font-size: 0.85rem;
+        border-radius: 25px;
+    }
+
+    .code-display {
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+        margin: 12px 0;
+    }
+
+    .success-icon {
+        width: 45px;
+        height: 45px;
+        margin-bottom: 12px;
+    }
+
+    .progress-container {
+        margin-top: 15px;
+    }
+
+    .toast {
+        bottom: 20px;
+        font-size: 0.8rem;
+        padding: 8px 16px;
     }
 }/* Dropdown Menu */
 .dropdown-menu {

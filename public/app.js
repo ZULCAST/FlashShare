@@ -187,3 +187,38 @@ document.addEventListener('click', (e) => {
         menu.classList.add('hidden');
     }
 });
+
+// Mobile optimizations
+document.addEventListener('DOMContentLoaded', () => {
+    // Prevent zoom on input focus for iOS
+    const inputs = document.querySelectorAll('input[type="text"]');
+    inputs.forEach(input => {
+        input.addEventListener('focus', () => {
+            if (window.innerWidth < 768) {
+                document.querySelector('meta[name="viewport"]').setAttribute('content', 
+                    'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no');
+            }
+        });
+        
+        input.addEventListener('blur', () => {
+            if (window.innerWidth < 768) {
+                document.querySelector('meta[name="viewport"]').setAttribute('content', 
+                    'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no');
+            }
+        });
+    });
+
+    // Touch feedback for buttons
+    const buttons = document.querySelectorAll('.btn-tn, .nav-tab, .circle-upload');
+    buttons.forEach(button => {
+        button.addEventListener('touchstart', () => {
+            button.style.transform = 'scale(0.98)';
+        });
+        
+        button.addEventListener('touchend', () => {
+            setTimeout(() => {
+                button.style.transform = '';
+            }, 100);
+        });
+    });
+});
