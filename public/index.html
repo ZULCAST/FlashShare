@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlashShare - Transferencia Rápida</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Header fijo dentro de la tarjeta -->
+        <header class="card-header">
+            <div class="logo">
+                <img src="logo.svg" alt="Logo" style="width:32px; height:32px; margin-right:8px;">
+                Flash<span>Share</span>
+            </div>
+            <!-- Icono de menu hamburguesa funcional -->
+            <div style="position: relative;">
+                <svg onclick="toggleMenu()" style="width:24px;height:24px;color:#333;cursor:pointer;"
+                    viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+                </svg>
+
+                <div id="main-menu" class="dropdown-menu hidden">
+                    <div class="menu-link" onclick="location.reload()">Inicio</div>
+                    <div class="menu-link" onclick="showToast('Versión 1.0.0')">Versión</div>
+                    <div class="menu-link" onclick="showToast('Creado con Node.js')">Acerca de</div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content">
+
+            <!-- VIEW: START (Con Pestañas) -->
+            <section id="screen-start" class="screen active" style="padding-top:0;">
+                <div class="nav-tabs">
+                    <div class="nav-tab active" onclick="showTab('send')">Enviar</div>
+                    <div class="nav-tab" onclick="showTab('receive')">Recibir</div>
+                </div>
+
+                <!-- Tab Content: Send -->
+                <div id="tab-send">
+                    <div class="circle-upload" onclick="document.getElementById('file-input').click()">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                        </svg>
+                        <span class="circle-text">Inicio</span>
+                    </div>
+                    <h2 class="main-instruction">Enviar archivos</h2>
+                    <p class="sub-instruction">Añade tus archivos para obtener un enlace</p>
+                    <button class="btn-tn" onclick="document.getElementById('file-input').click()">Seleccionar
+                        archivos</button>
+                    <input type="file" id="file-input" hidden>
+                </div>
+
+                <!-- Tab Content: Receive -->
+                <div id="tab-receive" class="hidden">
+                    <div style="height: 30px;"></div> <!-- Spacer -->
+                    <h2 class="main-instruction">Recibir transferencia</h2>
+                    <p class="sub-instruction">Introduce el código de descarga</p>
+
+                    <div class="form-group">
+                        <label class="form-label">CÓDIGO DE TRANSFERENCIA</label>
+                        <input type="text" id="code-input" placeholder="Ej: X9H2P1" maxlength="6">
+                    </div>
+                    <button class="btn-tn" onclick="startDownload()">Descargar</button>
+                    <div style="height: 40px;"></div> <!-- Spacer -->
+                </div>
+            </section>
+
+            <!-- VIEW: UPLOAD PROGRESS -->
+            <section id="screen-upload" class="screen">
+                <h2 class="main-instruction" style="margin-top: 20px;">Subiendo...</h2>
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <span>Progreso</span>
+                        <span id="upload-percent">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="upload-bar"></div>
+                    </div>
+                </div>
+                <p class="sub-instruction" style="margin-top: 15px;">Por favor, no cierres esta ventana.</p>
+                <button class="btn-link" onclick="goHome()">Cancelar</button>
+            </section>
+
+            <!-- VIEW: UPLOAD SUCCESS -->
+            <section id="screen-success" class="screen">
+                <div class="success-box">
+                    <svg class="success-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                    </svg>
+                    <h2 class="main-instruction">¡Transferencia lista!</h2>
+                    <p class="sub-instruction">Usa este código para descargar los archivos</p>
+
+                    <div class="code-display" id="generated-code">------</div>
+
+                    <button class="btn-tn" onclick="copyCode()">Copiar enlace</button>
+                    <button class="btn-link" onclick="goHome()">Enviar otro archivo</button>
+                </div>
+            </section>
+
+            <!-- VIEW: DOWNLOAD PROGRESS -->
+            <section id="screen-download-progress" class="screen">
+                <h2 class="main-instruction" style="margin-top: 20px;">Descargando...</h2>
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <span>Progreso</span>
+                        <span id="download-percent">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="download-bar"></div>
+                    </div>
+                </div>
+                <p class="sub-instruction" style="margin-top: 15px;">Tu descarga comenzará en breve.</p>
+            </section>
+
+            <!-- VIEW: DOWNLOAD SUCCESS -->
+            <section id="screen-download-success" class="screen">
+                <div class="success-box">
+                    <svg class="success-icon" style="color:var(--tn-orange);" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+                    </svg>
+                    <h2 class="main-instruction">¡Descarga completa!</h2>
+                    <p class="sub-instruction">El archivo se ha guardado en tu equipo.</p>
+                    <button class="btn-tn" onclick="goHome()">Hacer nueva transferencia</button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">Notificación</div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
